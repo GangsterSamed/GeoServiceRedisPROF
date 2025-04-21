@@ -1,0 +1,116 @@
+basePath: /
+definitions:
+  controller.ErrorResponse:
+    properties:
+      error:
+        type: string
+    type: object
+  controller.RequestAddressGeocode:
+    properties:
+      lat:
+        type: string
+      lng:
+        type: string
+    type: object
+  controller.RequestAddressSearch:
+    properties:
+      query:
+        type: string
+    type: object
+  controller.ResponseAddress:
+    properties:
+      addresses:
+        items:
+          $ref: '#/definitions/service.Address'
+        type: array
+    type: object
+  service.Address:
+    properties:
+      city:
+        type: string
+      house:
+        type: string
+      lat:
+        type: string
+      lon:
+        type: string
+      street:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: API для поиска адресов и геокодирования.
+  title: Geo API
+  version: "1.0"
+paths:
+  /api:
+    get:
+      consumes:
+      - application/json
+      description: Returns a simple message
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+      summary: Test endpoint
+  /api/address/geocode:
+    post:
+      consumes:
+      - application/json
+      description: Выполняет поиск адреса по координатам
+      parameters:
+      - description: Запрос с координатами
+        in: body
+        name: query
+        required: true
+        schema:
+          $ref: '#/definitions/controller.RequestAddressGeocode'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/controller.ResponseAddress'
+        "400":
+          description: Неверный запрос
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+        "500":
+          description: Ошибка сервера
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+      summary: Поиск координат
+  /api/address/search:
+    post:
+      consumes:
+      - application/json
+      description: Выполняет поиск адреса по строке запроса
+      parameters:
+      - description: Запрос с адресом
+        in: body
+        name: query
+        required: true
+        schema:
+          $ref: '#/definitions/controller.RequestAddressSearch'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/controller.ResponseAddress'
+        "400":
+          description: Неверный запрос
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+        "500":
+          description: Ошибка сервера
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+      summary: Поиск адреса
+swagger: "2.0"

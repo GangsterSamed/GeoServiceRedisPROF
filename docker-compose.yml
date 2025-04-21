@@ -1,0 +1,24 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:8080"
+    container_name: go-web-server
+    environment:
+      - GO_ENV=production
+    depends_on:
+      - redis  # Это гарантирует, что Redis будет доступен до старта web-сервиса
+    networks:
+      - app-network
+
+  redis:
+    image: "redis:alpine"  # Используем официальный образ Redis
+    container_name: redis-server
+    ports:
+      - "6379:6379"  # Это позволяет вам подключаться к Redis с хоста через порт 6379
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
